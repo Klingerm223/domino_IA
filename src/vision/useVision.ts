@@ -52,5 +52,7 @@ export function useVision(createClient: () => VisionClient, onResult: (result: F
 
   const onDrop = useCallback((dropped: number) => setMetrics((m) => (m.dropped === dropped ? m : { ...m, dropped })), []);
 
-  return { ready, metrics, onFrame: ready ? onFrame : undefined, onDrop };
+  const reset = useCallback(() => void client.current?.reset().catch(fail), [fail]);
+
+  return { ready, metrics, reset, onFrame: ready ? onFrame : undefined, onDrop };
 }

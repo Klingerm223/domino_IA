@@ -1,8 +1,8 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { Point, TableLayout } from "../domain/types";
 import { layoutProblems } from "../domain/zones";
+import { playerSymbols } from "../match/symbols";
 
-const symbols = { 1: "●", 2: "▲", 3: "■", 4: "◆" } as const;
 const path = (points: Point[]) => points.map((p) => `${p.x * 100},${p.y * 100}`).join(" ");
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -57,7 +57,7 @@ export function ZoneEditor({ layout, editable = false, onChange }: Props) {
         const y = zone.polygon.reduce((s, p) => s + p.y, 0) / zone.polygon.length;
         return (
           <span key={zone.player} className="zone-label" style={{ left: `${x * 100}%`, top: `${y * 100}%` }}>
-            {symbols[zone.player]} {zone.player}
+            {playerSymbols[zone.player]} {zone.player}
           </span>
         );
       })}

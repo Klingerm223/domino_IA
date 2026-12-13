@@ -1,5 +1,5 @@
 ---
-status: pending
+status: completed
 title: "Estado e persistência"
 type: frontend
 complexity: medium
@@ -31,11 +31,11 @@ Manter o estado da partida e gravar metadados e eventos ordenados no IndexedDB. 
 
 ## Subtasks
 
-- [ ] 10.1 Modelar os estados e transições da partida
-- [ ] 10.2 Persistir partida e eventos
-- [ ] 10.3 Recuperar partida interrompida
-- [ ] 10.4 Ressincronizar o rastreador com o histórico
-- [ ] 10.5 Informar à PWA quando há partida em andamento
+- [x] 10.1 Modelar os estados e transições da partida
+- [x] 10.2 Persistir partida e eventos
+- [x] 10.3 Recuperar partida interrompida
+- [x] 10.4 Ressincronizar o rastreador com o histórico
+- [x] 10.5 Informar à PWA quando há partida em andamento
 
 ## Implementation Details
 
@@ -67,12 +67,12 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 ## Tests
 
 - Unit tests:
-  - [ ] Duas jogadas do mesmo jogador mantêm a ordem após ler do banco
-  - [ ] Evento repetido com o mesmo `id` não duplica o histórico
-  - [ ] Jogada em partida pausada ou encerrada é ignorada
-  - [ ] Os registros gravados não contêm campos binários
+  - [x] Duas jogadas do mesmo jogador mantêm a ordem após ler do banco
+  - [x] Evento repetido com o mesmo `id` não duplica o histórico
+  - [x] Jogada em partida pausada ou encerrada é ignorada
+  - [x] Os registros gravados não contêm campos binários
 - Integration tests:
-  - [ ] Recarregar no meio da partida recupera o histórico e não duplica as pedras na mesa
+  - [x] Recarregar no meio da partida recupera o histórico e não duplica as pedras na mesa
 - Test coverage target: >=80%
 - All tests must pass
 
@@ -81,3 +81,8 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 - All tests passing
 - Test coverage >=80%
 - Nenhuma jogada confirmada se perde em um recarregamento
+
+## Notas de execução
+
+- Só a partida atual é guardada; histórico de várias partidas é da Fase 2.
+- Depois de recarregar, a partida volta pausada até a câmera ser reativada e a mesa é conferida por alguns quadros.

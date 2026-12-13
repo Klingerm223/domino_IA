@@ -60,6 +60,7 @@ button:disabled {
 }
 
 .zone-label {
+  white-space: nowrap;
   position: absolute;
   translate: -50% -50%;
   font-size: 1.5rem;
@@ -84,4 +85,89 @@ button:disabled {
   margin: 0;
   width: 100%;
   background: #000a;
+}
+
+.histories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(10rem, 1fr));
+  gap: 0.75rem;
+}
+
+.histories > section {
+  border: 2px solid #f4efe255;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+}
+
+.histories h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.histories ol {
+  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.histories li {
+  padding: 0.25rem;
+  border: 3px solid transparent;
+  border-radius: 0.5rem;
+}
+
+.histories li.latest {
+  border-color: #ffd23f;
+}
+
+.tile {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.tile svg {
+  width: 5rem;
+}
+
+.tile rect {
+  fill: #f4efe2;
+}
+
+.tile line {
+  stroke: #10261d;
+}
+
+.tile circle {
+  fill: #10261d;
+}
+
+.notice {
+  border: 2px solid #ffd23f;
+  border-radius: 0.5rem;
+  padding: 0 0.75rem;
+}
+
+.demo {
+  background: #ffd23f;
+  color: #10261d;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  font-weight: bold;
+}
+
+.playing .preview {
+  width: min(100vw - 2rem, 20rem);
+  margin-inline: auto;
+}
+
+ol {
+  text-align: left;
 }

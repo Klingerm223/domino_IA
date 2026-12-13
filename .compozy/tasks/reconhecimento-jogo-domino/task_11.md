@@ -1,5 +1,5 @@
 ---
-status: pending
+status: completed
 title: "Tela ao vivo e encerramento"
 type: frontend
 complexity: medium
@@ -31,10 +31,10 @@ Mostrar os quatro históricos ao vivo, destacar a última jogada, exibir avisos 
 
 ## Subtasks
 
-- [ ] 11.1 Criar a tela ao vivo
-- [ ] 11.2 Destacar a última jogada
-- [ ] 11.3 Exibir avisos de incerteza
-- [ ] 11.4 Encerrar a partida e mostrar o resultado
+- [x] 11.1 Criar a tela ao vivo
+- [x] 11.2 Destacar a última jogada
+- [x] 11.3 Exibir avisos de incerteza
+- [x] 11.4 Encerrar a partida e mostrar o resultado
 
 ## Implementation Details
 
@@ -66,12 +66,12 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 ## Tests
 
 - Unit tests:
-  - [ ] Uma nova jogada aparece só na lista do jogador correto e fica destacada
-  - [ ] Um evento incerto mostra aviso e não altera o histórico
-  - [ ] Encerrar exibe os quatro históricos em ordem
-  - [ ] Histórico vazio tem indicação textual
+  - [x] Uma nova jogada aparece só na lista do jogador correto e fica destacada
+  - [x] Um evento incerto mostra aviso e não altera o histórico
+  - [x] Encerrar exibe os quatro históricos em ordem
+  - [x] Histórico vazio tem indicação textual
 - Integration tests:
-  - [ ] Fluxo com pipeline provisório: preparar, jogar, receber um aviso e encerrar
+  - [x] Fluxo com pipeline provisório: preparar, jogar, receber um aviso e encerrar
 - Test coverage target: >=80%
 - All tests must pass
 
@@ -81,3 +81,8 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 - Test coverage >=80%
 - O histórico é legível a partir de qualquer lado da mesa
 - A jogada aparece na tela assim que confirmada
+
+## Notas de execução
+
+- A tela mostra um aviso de modo demonstração enquanto o pipeline for simulado (remover na tarefa 12).
+- Pendente: conferir a leitura a partir dos quatro lados de uma mesa real.
