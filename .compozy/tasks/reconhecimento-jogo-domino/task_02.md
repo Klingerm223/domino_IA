@@ -1,5 +1,5 @@
 ---
-status: pending
+status: completed
 title: "Câmera"
 type: frontend
 complexity: medium
@@ -31,10 +31,10 @@ Solicitar a câmera traseira, exibir a prévia e selecionar quadros para process
 
 ## Subtasks
 
-- [ ] 2.1 Explicar o uso da câmera e tratar a permissão
-- [ ] 2.2 Exibir a prévia
-- [ ] 2.3 Selecionar quadros com descarte dos antigos
-- [ ] 2.4 Tratar interrupções e retorno ao primeiro plano
+- [x] 2.1 Explicar o uso da câmera e tratar a permissão
+- [x] 2.2 Exibir a prévia
+- [x] 2.3 Selecionar quadros com descarte dos antigos
+- [x] 2.4 Tratar interrupções e retorno ao primeiro plano
 
 ## Implementation Details
 
@@ -66,13 +66,13 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 ## Tests
 
 - Unit tests:
-  - [ ] Com o consumidor ocupado, chegam três quadros e só o mais recente é entregue; os demais são fechados
-  - [ ] Permissão negada gera mensagem com instrução para liberar a câmera
-  - [ ] Ficar em segundo plano pausa a seleção de quadros e voltar a retoma
-  - [ ] Encerrar o controlador para todas as trilhas do stream
+  - [x] Com o consumidor ocupado, chegam três quadros e só o mais recente é entregue; os demais são fechados
+  - [x] Permissão negada gera mensagem com instrução para liberar a câmera
+  - [x] Ficar em segundo plano pausa a seleção de quadros e voltar a retoma
+  - [x] Encerrar o controlador para todas as trilhas do stream
 - Integration tests:
-  - [ ] Com câmera falsa do Chromium, conceder permissão exibe a prévia
-  - [ ] Com permissão negada, a tela de orientação aparece
+  - [x] Com câmera falsa do Chromium, conceder permissão exibe a prévia
+  - [x] Com permissão negada, a tela de orientação aparece
 - Test coverage target: >=80%
 - All tests must pass
 
@@ -82,3 +82,8 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 - Test coverage >=80%
 - A prévia permanece fluida no Android de referência
 - Nenhum quadro é persistido ou transmitido
+
+## Notas de execução
+
+- Verificado: tipos, testes unitários e testes no Chromium com câmera falsa.
+- Pendente: fluidez da prévia em um Android real.
