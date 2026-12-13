@@ -1,5 +1,5 @@
 ---
-status: pending
+status: completed
 title: "Rastreador e confirmação de jogada"
 type: frontend
 complexity: high
@@ -33,11 +33,11 @@ Acompanhar as detecções entre quadros, atribuir cada pedra nova à zona de ori
 
 ## Subtasks
 
-- [ ] 9.1 Associar detecções entre quadros
-- [ ] 9.2 Determinar a zona de origem
-- [ ] 9.3 Verificar estabilidade e consistência da leitura
-- [ ] 9.4 Suprimir duplicatas
-- [ ] 9.5 Emitir jogadas confirmadas e eventos incertos
+- [x] 9.1 Associar detecções entre quadros
+- [x] 9.2 Determinar a zona de origem
+- [x] 9.3 Verificar estabilidade e consistência da leitura
+- [x] 9.4 Suprimir duplicatas
+- [x] 9.5 Emitir jogadas confirmadas e eventos incertos
 
 ## Implementation Details
 
@@ -71,14 +71,14 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 ## Tests
 
 - Unit tests:
-  - [ ] Pedra que sai da zona 3 e estabiliza no centro é atribuída ao Jogador 3
-  - [ ] Pedra que aparece direto no centro gera evento incerto
-  - [ ] Pedra já registrada e movida não gera nova jogada
-  - [ ] Leitura que alterna entre 5 e 6 não é confirmada
-  - [ ] Oclusão breve pela mão mantém o mesmo rastro
-  - [ ] Duas pedras novas simultâneas não trocam de jogador
+  - [x] Pedra que sai da zona 3 e estabiliza no centro é atribuída ao Jogador 3
+  - [x] Pedra que aparece direto no centro gera evento incerto
+  - [x] Pedra já registrada e movida não gera nova jogada
+  - [x] Leitura que alterna entre 5 e 6 não é confirmada
+  - [x] Oclusão breve pela mão mantém o mesmo rastro
+  - [x] Duas pedras novas simultâneas não trocam de jogador
 - Integration tests:
-  - [ ] Um roteiro de 28 jogadas pelo Worker produz os quatro históricos esperados, sem duplicatas
+  - [x] Um roteiro de 28 jogadas pelo Worker produz os quatro históricos esperados, sem duplicatas
 - Test coverage target: >=80%
 - All tests must pass
 
@@ -88,3 +88,9 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 - Test coverage >=80%
 - Nenhuma jogada é inventada nos roteiros ambíguos
 - A jogada é confirmada em até dois segundos após a pedra estabilizar
+
+## Notas de execução
+
+- Associação por sobreposição, distância e leitura dos pontos (cada pedra é única no jogo).
+- Testado só com detecções sintéticas; os limites de `src/tracking/config.ts` precisam de ajuste em partidas reais (tarefa 12).
+- A ligação com a interface é feita na tarefa 10.
