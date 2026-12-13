@@ -4,7 +4,7 @@
 
 | # | Title | Status | Complexity | Dependencies |
 |---|-------|--------|------------|--------------|
-| 01 | PWA e funcionamento offline | pending | medium | — |
+| 01 | PWA e funcionamento offline | completed | medium | — |
 | 02 | Câmera | pending | medium | task_01 |
 | 03 | Worker de visão e diagnóstico | pending | high | task_02 |
 | 04 | Preparação da partida | pending | medium | task_02 |

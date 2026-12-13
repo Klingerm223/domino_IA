@@ -1,5 +1,5 @@
 ---
-status: pending
+status: completed
 title: "PWA e funcionamento offline"
 type: infra
 complexity: medium
@@ -31,10 +31,10 @@ Criar o projeto TypeScript, React e Vite como PWA instalável que abre sem inter
 
 ## Subtasks
 
-- [ ] 1.1 Criar o projeto e os scripts de build, teste e verificação de tipos
-- [ ] 1.2 Configurar manifesto, ícones e service worker
-- [ ] 1.3 Controlar o momento de ativação de atualizações
-- [ ] 1.4 Configurar os testes unitários e de integração
+- [x] 1.1 Criar o projeto e os scripts de build, teste e verificação de tipos
+- [x] 1.2 Configurar manifesto, ícones e service worker
+- [x] 1.3 Controlar o momento de ativação de atualizações
+- [x] 1.4 Configurar os testes unitários e de integração
 
 ## Implementation Details
 
@@ -68,12 +68,12 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 ## Tests
 
 - Unit tests:
-  - [ ] A casca da aplicação renderiza a tela inicial
-  - [ ] Uma atualização disponível durante partida em andamento não é ativada
-  - [ ] A mesma atualização é ativada quando a partida termina
+  - [x] A casca da aplicação renderiza a tela inicial
+  - [x] Uma atualização disponível durante partida em andamento não é ativada
+  - [x] A mesma atualização é ativada quando a partida termina
 - Integration tests:
-  - [ ] Depois do primeiro carregamento, recarregar com a rede desligada exibe a tela inicial
-  - [ ] O manifesto é servido com nome, ícones de 192 e 512 px e modo standalone
+  - [x] Depois do primeiro carregamento, recarregar com a rede desligada exibe a tela inicial
+  - [x] O manifesto é servido com nome, ícones de 192 e 512 px e modo standalone
 - Test coverage target: >=80%
 - All tests must pass
 
@@ -83,3 +83,10 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 - Test coverage >=80%
 - O Chrome no Android oferece a instalação
 - A aplicação abre em modo avião após o primeiro acesso
+
+## Notas de execução
+
+- Verificado em 2026-12-13: tipos, 5 testes unitários (100% de cobertura), build e 3 testes no Chromium emulando um Pixel 7. A atualização com o service worker real foi conferida manualmente.
+- Pendente: confirmar a instalação e o modo avião em um Android real, o que exige publicar a aplicação em HTTPS.
+- Tarefa 10: chamar `updateController.setMatchInProgress` e restaurar o estado da partida antes de `registerServiceWorker`.
+- Limitação do navegador: uma versão em espera também é ativada quando a aplicação é fechada por completo, mesmo com partida interrompida. Considerar na recuperação (tarefa 10).

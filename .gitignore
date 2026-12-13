@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+test-results/
+playwright-report/
+*.log
+.env*
+
+# Python e treinamento
+.venv/
+__pycache__/
+training/data/
+training/runs/
+*.pt
+*.pth
