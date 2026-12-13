@@ -1,0 +1,67 @@
+# Imagens de treino
+
+As fotos ficam em `training/data/`, que o git ignora. **O repositório é público: nunca envie as fotos.** Faça uma cópia de segurança fora do computador.
+
+## Preparar o ambiente (PowerShell)
+
+```powershell
+cd training
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+## Capturar
+
+Fotografe com o celular acima da mesa, na altura em que ele vai ficar nas partidas. Cada **sessão** é uma montagem: ao mudar de mesa, luz, altura ou conjunto de pedras, comece outra pasta.
+
+```text
+data/raw/
+  2026-12-14-mesa-madeira-dia/
+    IMG_001.jpg
+    IMG_001.txt      rótulo da foto
+    values.csv       valores das pedras anotadas
+```
+
+Quantidade sugerida para o primeiro treino (a TechSpec não define): pelo menos 6 sessões e cerca de 300 fotos. Depois do treino, fotografe mais as situações em que o modelo errar.
+
+Mude a posição das pedras entre uma foto e outra. Cubra em várias sessões:
+
+- [ ] as 28 pedras, incluindo lados vazios
+- [ ] pedras giradas em vários ângulos
+- [ ] perspectivas e distâncias diferentes
+- [ ] mãos sobre a mesa e pedras parcialmente cobertas
+- [ ] sombras e reflexos
+- [ ] mesa vazia
+- [ ] objetos que não são pedras (chaves, moedas, copos)
+- [ ] pedras encostadas umas nas outras, como na partida
+- [ ] desfoque de movimento
+
+Evite rostos e outros dados pessoais no enquadramento.
+
+## Anotar
+
+1. Use uma ferramenta que exporte no formato YOLO (por exemplo, CVAT ou Label Studio), de preferência instalada no próprio computador.
+2. Há uma única classe, `domino` (número 0). Marque a pedra inteira, inclusive a parte visível de uma pedra coberta.
+3. Toda foto precisa do seu `.txt`. Sem pedra nenhuma, o arquivo fica vazio.
+4. Para um subconjunto que inclua as 28 pedras, preencha `values.csv`. `box` é a linha do rótulo, contando a partir de 0:
+
+```csv
+image,box,left,right
+IMG_001.jpg,0,6,6
+IMG_001.jpg,1,2,4
+```
+
+## Validar e dividir
+
+```powershell
+.venv\Scripts\python validate_dataset.py data/raw
+.venv\Scripts\python split_dataset.py data/raw data/dataset
+```
+
+A divisão é por sessão (cerca de 70% treino, 15% validação e 15% teste), para que fotos quase iguais não fiquem em conjuntos diferentes.
+
+## Testes dos scripts
+
+```powershell
+.venv\Scripts\python -m pytest --cov=. --cov-report=term
+```

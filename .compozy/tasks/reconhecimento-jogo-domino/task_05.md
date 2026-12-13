@@ -1,5 +1,5 @@
 ---
-status: pending
+status: in_progress
 title: "Imagens de treino"
 type: chore
 complexity: high
@@ -31,8 +31,8 @@ Capturar e anotar fotos para treinar o detector de pedras. A captura é presenci
 
 ## Subtasks
 
-- [ ] 5.1 Preparar o ambiente virtual Python de `training/`
-- [ ] 5.2 Escrever o roteiro de captura
+- [x] 5.1 Preparar o ambiente virtual Python de `training/`
+- [x] 5.2 Escrever o roteiro de captura
 - [ ] 5.3 Capturar as fotos (presencial)
 - [ ] 5.4 Anotar caixas e valores
 - [ ] 5.5 Validar e dividir o conjunto de dados
@@ -68,12 +68,12 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 ## Tests
 
 - Unit tests:
-  - [ ] Uma caixa fora dos limites da imagem é reportada
-  - [ ] Uma classe diferente de `domino` é reportada
-  - [ ] Fotos da mesma sessão ficam no mesmo conjunto
-  - [ ] Um valor de pedra fora de 0 a 6 é reportado
+  - [x] Uma caixa fora dos limites da imagem é reportada
+  - [x] Uma classe diferente de `domino` é reportada
+  - [x] Fotos da mesma sessão ficam no mesmo conjunto
+  - [x] Um valor de pedra fora de 0 a 6 é reportado
 - Integration tests:
-  - [ ] Validação e divisão rodam sobre um conjunto de exemplo pequeno e produzem a estrutura que o Ultralytics lê
+  - [x] Validação e divisão rodam sobre um conjunto de exemplo pequeno e produzem a estrutura que o Ultralytics lê
 - Test coverage target: >=80%
 - All tests must pass
 
@@ -83,3 +83,8 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 - Test coverage >=80%
 - As 28 pedras e todas as condições listadas estão representadas
 - O validador termina sem erros no conjunto completo
+
+## Notas de execução
+
+- Prontos: ambiente em `training/`, roteiro (`training/README.md`) e scripts de validação e divisão, com 12 testes.
+- Falta: capturar (5.3), anotar (5.4) e rodar a validação e a divisão no conjunto real (5.5).
