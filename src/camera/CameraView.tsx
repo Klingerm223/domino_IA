@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import type { CameraController, CameraState } from "./controller";
 import { createFrameSampler, type FrameConsumer } from "./frameSampler";
 
@@ -9,6 +9,8 @@ interface Props {
   onDrop?: (dropped: number) => void;
   /** Conteúdo desenhado sobre a prévia, no mesmo retângulo do vídeo. */
   overlay?: ReactNode;
+  onStatus?: (status: CameraState["status"]) => void;
+  videoRef?: RefObject<HTMLVideoElement | null>;
 }
 
 const problems: Partial<Record<CameraState["status"], string>> = {
@@ -17,9 +19,12 @@ const problems: Partial<Record<CameraState["status"], string>> = {
   interrupted: "A câmera foi interrompida.",
 };
 
-export function CameraView({ controller, onFrame, onDrop, intervalMs = 200, overlay }: Props) {
+export function CameraView({ controller, onFrame, onDrop, intervalMs = 200, overlay, onStatus, videoRef }: Props) {
   const [state, setState] = useState(controller.state);
-  const video = useRef<HTMLVideoElement>(null);
+  const ownVideo = useRef<HTMLVideoElement>(null);
+  const video = videoRef ?? ownVideo;
+  const statusListener = useRef(onStatus);
+  statusListener.current = onStatus;
   const consumer = useRef(onFrame);
   consumer.current = onFrame;
   const dropListener = useRef(onDrop);
@@ -29,6 +34,8 @@ export function CameraView({ controller, onFrame, onDrop, intervalMs = 200, over
     setState(controller.state);
     return controller.subscribe(setState);
   }, [controller]);
+
+  useEffect(() => statusListener.current?.(state.status), [state.status]);
 
   useEffect(() => {
     const onVisibility = () => {
@@ -73,7 +80,7 @@ export function CameraView({ controller, onFrame, onDrop, intervalMs = 200, over
       clearInterval(timer);
       sampler.clear();
     };
-  }, [state, intervalMs]);
+  }, [state, intervalMs, video]);
 
   const problem = problems[state.status];
 

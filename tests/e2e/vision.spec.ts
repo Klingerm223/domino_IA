@@ -14,6 +14,8 @@ test("um quadro da câmera gera resultado no painel, inclusive sem rede", async 
   await page.reload();
 
   await page.getByRole("button", { name: "Ativar câmera" }).click();
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Iniciar partida" }).click();
 
   await expect.poll(() => analyzed(page)).toBeGreaterThan(2);
   await expect(page.locator("dt:text('Erros') + dd")).toHaveText("0");

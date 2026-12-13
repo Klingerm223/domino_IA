@@ -7,7 +7,7 @@
 | 01 | PWA e funcionamento offline | completed | medium | — |
 | 02 | Câmera | completed | medium | task_01 |
 | 03 | Worker de visão e diagnóstico | completed | high | task_02 |
-| 04 | Preparação da partida | pending | medium | task_02 |
+| 04 | Preparação da partida | completed | medium | task_02 |
 | 05 | Imagens de treino | pending | high | — |
 | 06 | Treino e exportação do detector | pending | high | task_05 |
 | 07 | Detector no navegador | pending | high | task_03, task_06 |

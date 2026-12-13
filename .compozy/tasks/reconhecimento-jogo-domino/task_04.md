@@ -1,5 +1,5 @@
 ---
-status: pending
+status: completed
 title: "Preparação da partida"
 type: frontend
 complexity: medium
@@ -32,10 +32,10 @@ Orientar a montagem do celular, definir as zonas dos quatro jogadores e avisar q
 
 ## Subtasks
 
-- [ ] 4.1 Criar as telas de orientação de montagem
-- [ ] 4.2 Definir e ajustar as quatro zonas e a área central
-- [ ] 4.3 Avaliar a qualidade da captura
-- [ ] 4.4 Liberar o início somente com a preparação completa
+- [x] 4.1 Criar as telas de orientação de montagem
+- [x] 4.2 Definir e ajustar as quatro zonas e a área central
+- [x] 4.3 Avaliar a qualidade da captura
+- [x] 4.4 Liberar o início somente com a preparação completa
 
 ## Implementation Details
 
@@ -69,13 +69,13 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 ## Tests
 
 - Unit tests:
-  - [ ] Um ponto dentro, fora e na borda de um polígono é classificado corretamente
-  - [ ] Zonas sobrepostas são rejeitadas
-  - [ ] Imagem quase preta, saturada e desfocada geram avisos distintos
-  - [ ] O início fica bloqueado sem a confirmação de visibilidade
+  - [x] Um ponto dentro, fora e na borda de um polígono é classificado corretamente
+  - [x] Zonas sobrepostas são rejeitadas
+  - [x] Imagem quase preta, saturada e desfocada geram avisos distintos
+  - [x] O início fica bloqueado sem a confirmação de visibilidade
 - Integration tests:
-  - [ ] Preparar as quatro zonas e iniciar a partida com câmera simulada
-  - [ ] A preparação funciona offline
+  - [x] Preparar as quatro zonas e iniciar a partida com câmera simulada
+  - [x] A preparação funciona offline
 - Test coverage target: >=80%
 - All tests must pass
 
@@ -85,3 +85,9 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 - Test coverage >=80%
 - Uma pessoa nova consegue preparar a partida sem ajuda
 - As zonas continuam corretas em resoluções diferentes
+
+## Notas de execução
+
+- Limites de brilho, saturação e nitidez são iniciais; calibrar no Android de referência (tarefa 12).
+- Ordem das zonas: 1 embaixo, 2 à esquerda, 3 em cima, 4 à direita.
+- Pendente: confirmar com uma pessoa nova que a preparação é clara.
