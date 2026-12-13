@@ -1,5 +1,5 @@
 ---
-status: pending
+status: completed
 title: "Worker de visão e diagnóstico"
 type: frontend
 complexity: high
@@ -32,11 +32,11 @@ Criar o Worker que processa os quadros fora da thread da interface, com mensagen
 
 ## Subtasks
 
-- [ ] 3.1 Definir os tipos de domínio e de mensagens
-- [ ] 3.2 Criar o Worker e seu cliente
-- [ ] 3.3 Implementar o pipeline provisório
-- [ ] 3.4 Criar o painel de diagnóstico
-- [ ] 3.5 Tratar falha de inicialização e queda do Worker
+- [x] 3.1 Definir os tipos de domínio e de mensagens
+- [x] 3.2 Criar o Worker e seu cliente
+- [x] 3.3 Implementar o pipeline provisório
+- [x] 3.4 Criar o painel de diagnóstico
+- [x] 3.5 Tratar falha de inicialização e queda do Worker
 
 ## Implementation Details
 
@@ -72,13 +72,13 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 ## Tests
 
 - Unit tests:
-  - [ ] `ANALYZE_FRAME` antes de `INITIALIZE` devolve erro tipado
-  - [ ] Um segundo quadro enviado durante o processamento não é enfileirado
-  - [ ] `RESET` faz o roteiro provisório recomeçar
-  - [ ] Exceção no pipeline fecha o `ImageBitmap` e devolve erro
+  - [x] `ANALYZE_FRAME` antes de `INITIALIZE` devolve erro tipado
+  - [x] Um segundo quadro enviado durante o processamento não é enfileirado
+  - [x] `RESET` faz o roteiro provisório recomeçar
+  - [x] Exceção no pipeline fecha o `ImageBitmap` e devolve erro
 - Integration tests:
-  - [ ] No navegador, um quadro da câmera falsa gera um `FRAME_RESULT` exibido no painel
-  - [ ] O Worker carrega com a rede desligada
+  - [x] No navegador, um quadro da câmera falsa gera um `FRAME_RESULT` exibido no painel
+  - [x] O Worker carrega com a rede desligada
 - Test coverage target: >=80%
 - All tests must pass
 
@@ -88,3 +88,9 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 - Test coverage >=80%
 - A interface não trava durante o processamento
 - Trocar o pipeline provisório não exige mudança na interface
+
+## Notas de execução
+
+- O pipeline em uso é provisório (roteiro simulado) até a tarefa 07.
+- O painel aparece em desenvolvimento ou com `?diag` na URL.
+- Pendente: medir a fluidez em um Android real.

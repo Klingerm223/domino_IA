@@ -6,6 +6,7 @@ interface Props {
   controller: CameraController;
   onFrame?: FrameConsumer;
   intervalMs?: number;
+  onDrop?: (dropped: number) => void;
   /** Conteúdo desenhado sobre a prévia, no mesmo retângulo do vídeo. */
   overlay?: ReactNode;
 }
@@ -16,11 +17,13 @@ const problems: Partial<Record<CameraState["status"], string>> = {
   interrupted: "A câmera foi interrompida.",
 };
 
-export function CameraView({ controller, onFrame, intervalMs = 200, overlay }: Props) {
+export function CameraView({ controller, onFrame, onDrop, intervalMs = 200, overlay }: Props) {
   const [state, setState] = useState(controller.state);
   const video = useRef<HTMLVideoElement>(null);
   const consumer = useRef(onFrame);
   consumer.current = onFrame;
+  const dropListener = useRef(onDrop);
+  dropListener.current = onDrop;
 
   useEffect(() => {
     setState(controller.state);
@@ -54,7 +57,10 @@ export function CameraView({ controller, onFrame, intervalMs = 200, overlay }: P
         const capturedAt = Date.now();
         const frame = await createImageBitmap(element);
         if (stopped) frame.close();
-        else sampler.push(frame, capturedAt);
+        else {
+          sampler.push(frame, capturedAt);
+          dropListener.current?.(sampler.dropped);
+        }
       } catch (error) {
         console.error("Falha ao capturar quadro", error);
       } finally {
