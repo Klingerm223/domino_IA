@@ -38,6 +38,30 @@ Mude a posição das pedras entre uma foto e outra. Cubra em várias sessões:
 
 Evite rostos e outros dados pessoais no enquadramento.
 
+## Fotos a partir de vídeo
+
+Uma partida filmada rende muitas imagens realistas (mãos, sombras, pedras encostadas).
+
+1. Fixe o celular onde ele ficará no uso (em cima ou de lado), grave em 1080p a 30 quadros por segundo e, se o aparelho deixar, trave foco e exposição. Evite mostrar rostos.
+2. Grave **vários vídeos curtos**, em mesas e luzes diferentes. Cada vídeo é uma sessão, e a divisão entre treino, validação e teste é por sessão: com menos de 3 vídeos, não há como separá-los.
+3. Extraia os quadros, um vídeo por pasta:
+
+```powershell
+.venv\Scripts\python extract_frames.py C:\caminho\partida1.mp4 data/raw/2026-12-20-partida-1
+```
+
+O script guarda um quadro a cada 1,5 s, pula os borrados e os quase idênticos ao anterior, e escreve `frames.csv` com o instante de cada foto. O resumo mostra quantos foram descartados; ajuste `--every`, `--min-diff` e `--min-sharpness` se sobrarem fotos repetidas ou se faltarem muitas.
+
+4. **Anote a ordem das jogadas** de cada partida em `jogadas.csv`, na mesma pasta do vídeo (o script ainda não lê esse arquivo; ele servirá de gabarito para o modo de reprodução na tarefa 12):
+
+```csv
+tempo_s,jogador,esquerda,direita
+12.4,1,6,6
+15.8,2,6,3
+```
+
+5. Os vídeos e as fotos ficam só no seu computador. O repositório é público.
+
 ## Anotar
 
 1. Use uma ferramenta que exporte no formato YOLO (por exemplo, CVAT ou Label Studio), de preferência instalada no próprio computador.

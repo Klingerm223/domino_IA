@@ -19,3 +19,7 @@ training/runs/
 .pytest_cache/
 
 *.zip
+*.h5
+*.keras
+*.onnx
+!public/models/*.onnx

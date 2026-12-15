@@ -1,3 +1,4 @@
 # Preparação dos dados (tarefa 05). As bibliotecas de treino entram na tarefa 06.
 pytest>=8
 pytest-cov>=5
+opencv-python-headless>=4.9
