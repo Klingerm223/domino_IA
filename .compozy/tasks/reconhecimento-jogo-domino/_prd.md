@@ -171,5 +171,6 @@ A interface deve ser legível de diferentes lados da mesa. Estados devem usar te
 - Como tratar uma jogada que não puder ser reconhecida?
 - Por quanto tempo manter o histórico final?
 - Quais superfícies, cores de pedra e condições de iluminação serão oficialmente suportadas?
-- Qual configuração mínima de celular será aceita além do aparelho de referência?
+- Qual configuração mínima de celular será aceita além do aparelho de referência? (Aparelho de referência definido em 2026-12-15: Motorola Edge 60 Pro, testado até agora no Firefox para Android; o alvo da TechSpec é o Chrome.)
 - Quando a validação deixará de ser subjetiva e passará a medir objetivamente as metas percentuais?
+- Posição da câmera (a avaliar depois; anotado em 2026-12-13): no início o celular pode ficar bem em cima da mesa, mas no uso real geralmente ficará de lado, ainda enquadrando a mesa inteira. Hoje o ADR-001 e a TechSpec consideram a câmera acima da mesa.

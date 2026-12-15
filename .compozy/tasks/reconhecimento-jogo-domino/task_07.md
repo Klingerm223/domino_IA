@@ -39,7 +39,7 @@ Executar o modelo ONNX com ONNX Runtime Web dentro do Worker e medir a latência
 
 ## Implementation Details
 
-Ver TechSpec, seções "Worker de visão", "Exportação" e "Metas de desempenho". Se a latência passar da meta, reduzir primeiro a resolução e a frequência de análise. Definir e registrar qual é o Android de referência.
+Ver TechSpec, seções "Worker de visão", "Exportação" e "Metas de desempenho". Se a latência passar da meta, reduzir primeiro a resolução e a frequência de análise. Android de referência: Motorola Edge 60 Pro (definido em 2026-12-15). Ele é provavelmente mais rápido que o "intermediário" da ADR-002, então as medições tendem a ser otimistas; testar também em um aparelho mais simples, se houver.
 
 Os caminhos abaixo são propostos: o projeto ainda não tem código.
 
