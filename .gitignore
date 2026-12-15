@@ -17,3 +17,5 @@ training/runs/
 
 .coverage
 .pytest_cache/
+
+*.zip

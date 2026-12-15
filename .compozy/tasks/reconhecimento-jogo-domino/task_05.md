@@ -88,3 +88,5 @@ Os caminhos abaixo são propostos: o projeto ainda não tem código.
 
 - Prontos: ambiente em `training/`, roteiro (`training/README.md`) e scripts de validação e divisão, com 12 testes.
 - Falta: capturar (5.3), anotar (5.4) e rodar a validação e a divisão no conjunto real (5.5).
+- Dataset público `ml-ai5fj/domino-ai6tp` (v2, CC BY 4.0) importado em `training/data/external/`: 516 fotos de pedras de madeira, só treino. Créditos em `training/ATTRIBUTION.md`.
+- Ele não substitui as fotos próprias: tem pedras isoladas, sem mãos, sem pedras encostadas e com imagens esticadas para 640×640. Os valores das metades não vêm anotados (só a soma).

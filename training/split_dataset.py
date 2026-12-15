@@ -1,6 +1,8 @@
-"""Uso: python split_dataset.py data/raw data/dataset
+"""Uso: python split_dataset.py data/raw data/dataset [data/external]
 
 Divide por sessão, para que fotos quase iguais não caiam em conjuntos diferentes.
+As sessões de data/external (dados de terceiros) vão sempre para o treino: validação e teste
+são só das nossas fotos, porque é nelas que o modelo será usado.
 """
 
 import random
@@ -25,21 +27,32 @@ def assign(names: list[str], seed: int = 0, val: float = 0.15, test: float = 0.1
     return dict(zip(shuffled, order))
 
 
-def split(raw: Path, out: Path, seed: int = 0) -> dict[str, str]:
+def _external_sessions(external: Path) -> list[Path]:
+    return [folder for source in sessions(external) for folder in sessions(source)]
+
+
+def split(raw: Path, out: Path, seed: int = 0, external: Path | None = None) -> dict[str, str]:
     errors, _ = validate(raw)
     if errors:
         raise ValueError(f"Corrija os {len(errors)} erro(s) apontados por validate_dataset.py")
     if out.exists() and any(out.iterdir()):
         raise ValueError(f"{out} não está vazia; apague-a ou escolha outra pasta")
     plan = assign([s.name for s in sessions(raw)], seed)
+    extra = {}
+    if external is not None:
+        errors = [e for source in sessions(external) for e in validate(source)[0]]
+        if errors:
+            raise ValueError(f"Corrija os {len(errors)} erro(s) em {external}")
+        extra = {f"{folder.parent.name}-{folder.name}": folder for folder in _external_sessions(external)}
+        plan |= {name: "train" for name in extra}
     for kind in ("images", "labels"):
         for name in SPLITS:
             (out / kind / name).mkdir(parents=True, exist_ok=True)
-    for session in sessions(raw):
+    for name, session in [(s.name, s) for s in sessions(raw)] + list(extra.items()):
         for image in images(session):
             # O prefixo evita que nomes repetidos entre sessões se sobrescrevam.
-            stem = f"{session.name}__{image.stem}"
-            target = plan[session.name]
+            stem = f"{name}__{image.stem}"
+            target = plan[name]
             shutil.copy2(image, out / "images" / target / f"{stem}{image.suffix.lower()}")
             shutil.copy2(image.with_suffix(".txt"), out / "labels" / target / f"{stem}.txt")
     (out / "data.yaml").write_text(
@@ -51,11 +64,11 @@ def split(raw: Path, out: Path, seed: int = 0) -> dict[str, str]:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2 or not Path(argv[0]).is_dir():
+    if len(argv) not in (2, 3) or not Path(argv[0]).is_dir():
         print(__doc__)
         return 2
     try:
-        plan = split(Path(argv[0]), Path(argv[1]))
+        plan = split(Path(argv[0]), Path(argv[1]), external=Path(argv[2]) if len(argv) == 3 else None)
     except ValueError as error:
         print(error)
         return 1

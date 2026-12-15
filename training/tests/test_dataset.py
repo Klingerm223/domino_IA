@@ -98,3 +98,72 @@ def test_linha_de_comando(tmp_path, capsys):
     assert validate_dataset.main([]) == 2
     assert split_dataset.main([]) == 2
     assert "3 sessões" in capsys.readouterr().out
+
+
+def export(root: Path, splits: dict[str, list[tuple[str, str]]]) -> Path:
+    for name, items in splits.items():
+        (root / name / "images").mkdir(parents=True)
+        (root / name / "labels").mkdir(parents=True)
+        for stem, label in items:
+            (root / name / "images" / f"{stem}.jpg").write_bytes(b"foto")
+            (root / name / "labels" / f"{stem}.txt").write_text(label, encoding="utf-8")
+    return root
+
+
+def test_importador_junta_as_classes_e_preserva_as_divisoes(tmp_path):
+    import import_roboflow
+
+    source = export(
+        tmp_path / "rf",
+        {"train": [("a", "7 0.5 0.5 0.2 0.1\n3 0.2 0.2 0.1 0.1\n")], "valid": [("b", "12 0.5 0.5 0.2 0.1\n")], "test": []},
+    )
+    target = tmp_path / "ext" / "rf"
+    assert import_roboflow.import_export(source, target) == {"train": 1, "valid": 1, "test": 0}
+    assert (target / "train" / "a.txt").read_text(encoding="utf-8") == "0 0.5 0.5 0.2 0.1\n0 0.2 0.2 0.1 0.1\n"
+    assert validate(target)[0] == []
+
+
+def test_importador_recusa_pasta_errada_e_destino_ocupado(tmp_path):
+    import import_roboflow
+
+    with pytest.raises(ValueError, match="não parece"):
+        import_roboflow.import_export(tmp_path, tmp_path / "x")
+    source = export(tmp_path / "rf", {"train": [("a", BOX)]})
+    (tmp_path / "ocupada").mkdir()
+    (tmp_path / "ocupada" / "arquivo").write_text("x")
+    with pytest.raises(ValueError, match="não está vazia"):
+        import_roboflow.import_export(source, tmp_path / "ocupada")
+
+
+def test_importador_sem_rotulo_vira_foto_sem_pedra_e_linha_de_comando(tmp_path, capsys):
+    import import_roboflow
+
+    source = export(tmp_path / "rf", {"train": [("a", BOX)]})
+    (source / "train" / "labels" / "a.txt").unlink()
+    assert import_roboflow.main([str(source), str(tmp_path / "out")]) == 0
+    assert (tmp_path / "out" / "train" / "a.txt").read_text(encoding="utf-8") == ""
+    assert import_roboflow.main([str(source), str(tmp_path / "out")]) == 1
+    assert import_roboflow.main([]) == 2
+    assert "train: 1 fotos" in capsys.readouterr().out
+
+
+def test_dados_externos_vao_so_para_o_treino(tmp_path):
+    raw, ext, out = tmp_path / "raw", tmp_path / "ext", tmp_path / "dataset"
+    for name in ("s1", "s2", "s3"):
+        session(raw, name, {"a": BOX})
+    for name in ("train", "valid", "test"):
+        session(ext / "fonte", name, {"a": BOX})
+    plan = split(raw, out, external=ext)
+
+    assert {plan[n] for n in ("fonte-train", "fonte-valid", "fonte-test")} == {"train"}
+    assert len(list(out.glob("images/val/*.jpg"))) == 1 and len(list(out.glob("images/test/*.jpg"))) == 1
+    assert len(list(out.glob("images/train/fonte-*__a.jpg"))) == 3
+
+
+def test_externo_com_erro_impede_a_divisao(tmp_path):
+    raw, ext = tmp_path / "raw", tmp_path / "ext"
+    for name in ("s1", "s2", "s3"):
+        session(raw, name, {"a": BOX})
+    session(ext / "fonte", "train", {"a": "0 0.99 0.5 0.2 0.1"})
+    with pytest.raises(ValueError, match="Corrija"):
+        split(raw, tmp_path / "out", external=ext)

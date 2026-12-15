@@ -51,14 +51,24 @@ IMG_001.jpg,0,6,6
 IMG_001.jpg,1,2,4
 ```
 
+## Dados de terceiros (opcional)
+
+Um dataset público pode reforçar o **treino**, nunca a validação nem o teste. O de Roboflow já usado aqui tem os créditos em [ATTRIBUTION.md](ATTRIBUTION.md): confira a licença de qualquer outro e acrescente o crédito antes de usar.
+
+```powershell
+# descompacte o zip YOLOv8 em data/roboflow-v2 e importe:
+.venv\Scripts\python import_roboflow.py data/roboflow-v2 data/external/roboflow-domino-v2
+.venv\Scripts\python validate_dataset.py data/external/roboflow-domino-v2
+```
+
 ## Validar e dividir
 
 ```powershell
 .venv\Scripts\python validate_dataset.py data/raw
-.venv\Scripts\python split_dataset.py data/raw data/dataset
+.venv\Scripts\python split_dataset.py data/raw data/dataset data/external
 ```
 
-A divisão é por sessão (cerca de 70% treino, 15% validação e 15% teste), para que fotos quase iguais não fiquem em conjuntos diferentes.
+O terceiro argumento (dados de terceiros) é opcional; essas fotos vão sempre para o treino. A divisão das nossas é por sessão (cerca de 70% treino, 15% validação e 15% teste), para que fotos quase iguais não fiquem em conjuntos diferentes.
 
 ## Testes dos scripts
 
